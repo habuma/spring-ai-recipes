@@ -54,6 +54,7 @@ It prints a pass/fail summary; tests needing Docker are skipped if it isn't runn
 | [`local-llms/qxotic`](local-llms/qxotic/) | [Running LLMs in the JVM with Qxotic](https://medium.com/@thetalkingapp/spring-ai-recipe-running-llms-in-the-jvm-with-qxotic-b9a8c4405e88) |
 | [`logging-requests-and-responses`](logging-requests-and-responses/) | [Logging LLM Requests and Responses](https://thetalkingapp.medium.com/spring-ai-recipe-logging-llm-requests-and-responses-c1adfba50082) |
 | [`longterm-memory`](longterm-memory/) | [Enabling Long-Term Memory](https://thetalkingapp.medium.com/spring-ai-recipe-enabling-long-term-memory-49186aa60cb0) |
+| [`meet-spring-ai-agent`](meet-spring-ai-agent/) | [Meet Spring AI Agent](https://medium.com/@thetalkingapp/spring-ai-recipe-meet-spring-ai-agent-3427dfeea814) |
 | [`mcp-apps`](mcp-apps/) | [Rendering Rich UIs with MCP Apps](https://thetalkingapp.medium.com/spring-ai-recipe-rendering-rich-uis-with-mcp-apps-fd72569c11de) |
 | [`mcp-client`](mcp-client/) | [Creating an MCP Client](https://thetalkingapp.medium.com/spring-ai-recipe-creating-an-mcp-client-9691ddc42dfd) |
 | [`mcp-elicitation`](mcp-elicitation/) | [MCP Elicitation](https://medium.com/@thetalkingapp/spring-ai-recipe-mcp-elicitation-cdfed4dd213e) |
@@ -84,6 +85,8 @@ It prints a pass/fail summary; tests needing Docker are skipped if it isn't runn
 | [`simple-graphrag`](simple-graphrag/) | [A Gentle Introduction to Agentic GraphRAG](https://medium.com/@thetalkingapp/spring-ai-recipe-a-gentle-introduction-to-agentic-graphrag-265bccc48d75) |
 | [`skills`](skills/) | [Guiding Agentic Behavior with Skills](https://thetalkingapp.medium.com/spring-ai-recipe-guiding-agent-behavior-with-skills-739d1b29f3c2) |
 | [`skillsjars`](skillsjars/) | [Reusing Agent Behavior with SkillsJars](https://thetalkingapp.medium.com/spring-ai-recipe-reusing-agent-behavior-with-skillsjars-61636549fa79) |
+| [`spring-ai-agent-execution-context`](spring-ai-agent-execution-context/) | [Deterministic Nodes and Shared State in Spring AI Agent](https://medium.com/@thetalkingapp/spring-ai-recipe-deterministic-nodes-and-shared-state-in-spring-ai-agent-b5079114fc57) |
+| [`spring-ai-agent-graph`](spring-ai-agent-graph/) | [Building a Graph-Based Agentic Workflow with Spring AI Agent](https://medium.com/@thetalkingapp/spring-ai-recipe-building-a-graph-based-agentic-workflow-with-spring-ai-agent-8ab1d41c7954) |
 | [`stdio-mcp-server`](stdio-mcp-server/) | [Creating an STDIO MCP Server](https://thetalkingapp.medium.com/spring-ai-recipe-creating-an-stdio-mcp-server-ccacce8c5349) |
 | [`streamable-http-mcp-server`](streamable-http-mcp-server/) | [Streamable HTTP MCP Server](https://thetalkingapp.medium.com/spring-ai-recipe-streamable-http-mcp-server-e9c70590b872) |
 | [`structured-output-validation`](structured-output-validation/) | [Enabling Resilient Structured Output](https://medium.com/@thetalkingapp/spring-ai-recipe-enabling-resilient-structured-output-5ea7cc20f651) |
