@@ -5,8 +5,8 @@ import org.springframework.ai.chat.client.ChatClientBuilderCustomizer;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatOptions;
 import org.springframework.ai.rag.advisor.RetrievalAugmentationAdvisor;
 import org.springframework.ai.rag.preretrieval.query.transformation.CompressionQueryTransformer;
 import org.springframework.ai.rag.preretrieval.query.transformation.QueryTransformer;
@@ -30,7 +30,7 @@ public class ChatClientConfig {
   @Bean
   @Primary
   ChatClient.Builder openAiChatClientBuilder(
-      OpenAiChatModel openAiChatModel,
+      OpenAiResponsesChatModel openAiChatModel,
       ObjectProvider<ChatClientBuilderCustomizer> customizers) {
 
     return applyCustomizers(
@@ -42,9 +42,9 @@ public class ChatClientConfig {
   @Bean
   @Qualifier("queryCompressionChatClientBuilder")
   ChatClient.Builder compressionChatClientBuilder(
-      OpenAiChatModel openAiChatModel) {
+      OpenAiResponsesChatModel openAiChatModel) {
     return ChatClient.builder(openAiChatModel)
-        .defaultOptions(OpenAiChatOptions
+        .defaultOptions(OpenAiResponsesChatOptions
             .builder().model("gpt-5-nano"));
   }
 

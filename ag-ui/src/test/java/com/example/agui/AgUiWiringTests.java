@@ -8,8 +8,8 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatOptions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
@@ -32,7 +32,7 @@ import static org.mockito.Mockito.when;
 class AgUiWiringTests {
 
   @MockitoBean
-  OpenAiChatModel chatModel;
+  OpenAiResponsesChatModel chatModel;
 
   @Autowired
   Agent agent;
@@ -47,7 +47,7 @@ class AgUiWiringTests {
 
   @Test
   void chatClientBuilderIsCustomizedWithThePirateSystemPrompt() {
-    when(chatModel.getOptions()).thenReturn(OpenAiChatOptions.builder().build());
+    when(chatModel.getOptions()).thenReturn(OpenAiResponsesChatOptions.builder().build());
     when(chatModel.call(any(Prompt.class))).thenReturn(new ChatResponse(
         List.of(new Generation(new AssistantMessage("Arr!")))));
 
@@ -64,7 +64,7 @@ class AgUiWiringTests {
 
   @Test
   void agUiEndpointStreamsRunEventsIncludingTheModelsText() throws Exception {
-    when(chatModel.getOptions()).thenReturn(OpenAiChatOptions.builder().build());
+    when(chatModel.getOptions()).thenReturn(OpenAiResponsesChatOptions.builder().build());
     var reply = new ChatResponse(List.of(new Generation(new AssistantMessage("Arrr matey"))));
     when(chatModel.stream(any(Prompt.class))).thenReturn(Flux.just(reply));
 

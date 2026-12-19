@@ -45,7 +45,7 @@ public class ClaimsDecomposer {
             .param("answer", answer))
         .options(ChatOptions.builder()
             .temperature(0.0)
-            .model("gpt-4o-mini"))
+            .model("gpt-5.4-mini"))
         .call()
         .entity(Claims.class);
   }

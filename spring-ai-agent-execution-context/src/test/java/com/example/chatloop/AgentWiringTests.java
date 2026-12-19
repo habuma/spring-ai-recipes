@@ -9,8 +9,8 @@ import org.springframework.ai.chat.messages.MessageType;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatOptions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -32,7 +32,7 @@ import static org.mockito.Mockito.when;
 class AgentWiringTests {
 
   @MockitoBean
-  OpenAiChatModel chatModel;
+  OpenAiResponsesChatModel chatModel;
 
   @Autowired
   @Qualifier("customerSupportAgent")
@@ -40,7 +40,7 @@ class AgentWiringTests {
 
   @Test
   void customerSupportAgentRemembersEarlierTurnsInTheSession() {
-    when(chatModel.getOptions()).thenReturn(OpenAiChatOptions.builder().build());
+    when(chatModel.getOptions()).thenReturn(OpenAiResponsesChatOptions.builder().build());
     when(chatModel.call(any(Prompt.class))).thenAnswer(invocation -> {
       Prompt prompt = invocation.getArgument(0);
       var reply = prompt.getContents().contains("Classify the customer's")

@@ -9,8 +9,8 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatOptions;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.context.annotation.Bean;
@@ -35,9 +35,9 @@ class A2aServerTests {
   static class StubModel {
     @Bean
     @Primary
-    OpenAiChatModel stubChatModel() {
-      var model = Mockito.mock(OpenAiChatModel.class);
-      when(model.getOptions()).thenReturn(OpenAiChatOptions.builder().build());
+    OpenAiResponsesChatModel stubChatModel() {
+      var model = Mockito.mock(OpenAiResponsesChatModel.class);
+      when(model.getOptions()).thenReturn(OpenAiResponsesChatOptions.builder().build());
       when(model.call(any(Prompt.class))).thenReturn(new ChatResponse(
           List.of(new Generation(new AssistantMessage("Sunny and 75F")))));
       return model;

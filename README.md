@@ -4,6 +4,14 @@ This repository holds the code for the examples presented in Spring AI
 Recipes that I post periodically. Find all Spring AI Recipes published so far at
 https://www.habuma.com/springairecipes/.
 
+> **Note:** After updating to Spring AI 2.1.x and following the deprecation of
+> some OpenAI models, the code had to be changed accordingly in some projects
+> and may not align exactly with the published recipe article. Many of these
+> changes are inconsequential to the topic being presented in the article. As
+> such, I've not changed the articles. But if you find a discrepancy and feel
+> that the article could benefit from being updated to align with the code,
+> please open an issue here in GitHub and I'll look into it.
+
 ## Projects
 
 Each project is a standalone Gradle build (`./gradlew bootRun`, or `./gradlew build`).

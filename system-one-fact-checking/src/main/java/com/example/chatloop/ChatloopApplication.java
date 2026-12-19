@@ -9,7 +9,7 @@ import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.evaluation.EvaluationRequest;
 import org.springframework.ai.evaluation.Evaluator;
-import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -30,7 +30,7 @@ public class ChatloopApplication {
   @Profile("!test")
   ApplicationRunner go(
       ChatClient chatClient,
-      OpenAiChatModel openAiChatModel,
+      OpenAiResponsesChatModel openAiChatModel,
       TypeSafeClient typeSafeClient) {
     return args -> {
       List<Document> SUPPORTING_DOCUMENTS = List.of(

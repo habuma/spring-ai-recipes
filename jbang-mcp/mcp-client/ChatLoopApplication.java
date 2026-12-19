@@ -1,8 +1,8 @@
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //JAVA 25
 //BOM org.springframework.boot:spring-boot-dependencies:4.1.1
-//DEPS org.springframework.ai:spring-ai-starter-model-openai:2.0.1
-//DEPS org.springframework.ai:spring-ai-starter-mcp-client:2.0.1
+//DEPS org.springframework.ai:spring-ai-starter-model-openai:2.1.1
+//DEPS org.springframework.ai:spring-ai-starter-mcp-client:2.1.1
 //DEPS com.fasterxml.jackson.core:jackson-annotations:2.21
 //SOURCES ChatClientConfig.java
 

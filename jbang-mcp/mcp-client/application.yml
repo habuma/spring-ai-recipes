@@ -4,6 +4,11 @@ spring:
   main:
     web-application-type: none
   ai:
+    openai:
+      chat:
+        api: responses
+      responses:
+        model: gpt-6.1-terra
     mcp:
       client:
        stdio:

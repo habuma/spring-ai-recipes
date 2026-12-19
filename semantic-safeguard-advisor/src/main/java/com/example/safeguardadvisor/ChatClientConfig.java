@@ -6,7 +6,7 @@ import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SafeGuardAdvisor;
 import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.ollama.OllamaChatModel;
-import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Bean;
@@ -22,7 +22,7 @@ public class ChatClientConfig {
   @Bean
   @Qualifier("openAiChatClientBuilder")
   ChatClient.Builder openAiChatClientBuilder(
-      OpenAiChatModel openAiChatModel,
+      OpenAiResponsesChatModel openAiChatModel,
       ObjectProvider<ChatClientBuilderCustomizer> customizers) {
     return applyCustomizers(
         ChatClient.builder(openAiChatModel),

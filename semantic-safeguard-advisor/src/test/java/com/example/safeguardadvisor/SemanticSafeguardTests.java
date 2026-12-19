@@ -10,8 +10,8 @@ import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.ai.ollama.api.OllamaChatOptions;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatOptions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -36,9 +36,9 @@ class SemanticSafeguardTests {
   @TestConfiguration
   static class StubModels {
     @Bean
-    OpenAiChatModel openAiChatModel() {
-      var model = Mockito.mock(OpenAiChatModel.class);
-      when(model.getOptions()).thenReturn(OpenAiChatOptions.builder().build());
+    OpenAiResponsesChatModel openAiChatModel() {
+      var model = Mockito.mock(OpenAiResponsesChatModel.class);
+      when(model.getOptions()).thenReturn(OpenAiResponsesChatOptions.builder().build());
       when(model.call(any(Prompt.class))).thenReturn(reply("Mirabel has a family."));
       return model;
     }

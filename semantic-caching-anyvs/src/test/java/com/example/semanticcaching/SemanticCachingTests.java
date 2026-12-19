@@ -12,8 +12,8 @@ import org.springframework.ai.embedding.Embedding;
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.embedding.EmbeddingRequest;
 import org.springframework.ai.embedding.EmbeddingResponse;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatOptions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -59,9 +59,9 @@ class SemanticCachingTests {
   static class Stubs {
     @Bean
     @Primary
-    OpenAiChatModel stubChatModel() {
-      var model = Mockito.mock(OpenAiChatModel.class);
-      when(model.getOptions()).thenReturn(OpenAiChatOptions.builder().build());
+    OpenAiResponsesChatModel stubChatModel() {
+      var model = Mockito.mock(OpenAiResponsesChatModel.class);
+      when(model.getOptions()).thenReturn(OpenAiResponsesChatOptions.builder().build());
       when(model.call(any(Prompt.class))).thenReturn(new ChatResponse(
           List.of(new Generation(new AssistantMessage("Paris")))));
       return model;
@@ -108,7 +108,7 @@ class SemanticCachingTests {
   }
 
   @Autowired
-  OpenAiChatModel chatModel;
+  OpenAiResponsesChatModel chatModel;
 
   @Autowired
   ChatClient chatClient;

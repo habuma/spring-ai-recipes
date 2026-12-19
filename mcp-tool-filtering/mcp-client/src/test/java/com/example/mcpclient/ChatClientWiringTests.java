@@ -10,8 +10,8 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.model.tool.ToolCallingChatOptions;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatOptions;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.ai.tool.function.FunctionToolCallback;
 import org.springframework.boot.test.context.TestConfiguration;
@@ -37,7 +37,7 @@ import static org.mockito.Mockito.when;
 class ChatClientWiringTests {
 
   @MockitoBean
-  OpenAiChatModel chatModel;
+  OpenAiResponsesChatModel chatModel;
 
   // stands in for the tools an MCP server would provide
   @TestConfiguration
@@ -56,7 +56,7 @@ class ChatClientWiringTests {
 
   @Test
   void chatClientIsWiredWithConfiguredAdvisorsAndTools() {
-    when(chatModel.getOptions()).thenReturn(OpenAiChatOptions.builder().build());
+    when(chatModel.getOptions()).thenReturn(OpenAiResponsesChatOptions.builder().build());
     when(chatModel.call(any(Prompt.class))).thenReturn(new ChatResponse(
         List.of(new Generation(new AssistantMessage("Mocked reply")))));
 

@@ -9,8 +9,8 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatOptions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -36,9 +36,9 @@ class MultiLlmTests {
   @TestConfiguration
   static class StubModels {
     @Bean
-    OpenAiChatModel openAiChatModel() {
-      var model = Mockito.mock(OpenAiChatModel.class);
-      when(model.getOptions()).thenReturn(OpenAiChatOptions.builder().build());
+    OpenAiResponsesChatModel openAiChatModel() {
+      var model = Mockito.mock(OpenAiResponsesChatModel.class);
+      when(model.getOptions()).thenReturn(OpenAiResponsesChatOptions.builder().build());
       when(model.call(any(Prompt.class))).thenReturn(reply("from OpenAI"));
       return model;
     }

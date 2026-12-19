@@ -23,7 +23,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 public class FactCheckingEvaluatorLearningTests {
 
   @Autowired
-  ChatModel openAiChatModel;
+  ChatModel openAiResponsesChatModel;
 
   @Autowired
   @Qualifier("minicheck")
@@ -40,7 +40,7 @@ public class FactCheckingEvaluatorLearningTests {
 
   @Test
   void openAiEvaluation() {
-    var chatClientBuilder = ChatClient.builder(openAiChatModel);
+    var chatClientBuilder = ChatClient.builder(openAiResponsesChatModel);
     var evaluator = FactCheckingEvaluator.builder(chatClientBuilder).build();
 
     assertThat(evaluate(
@@ -61,7 +61,7 @@ public class FactCheckingEvaluatorLearningTests {
   @Test
   @Disabled("Won't pass for reasons described in the recipe")
   void openAiSpringAiWorkshopEvaluation() {
-    var chatClientBuilder = ChatClient.builder(openAiChatModel);
+    var chatClientBuilder = ChatClient.builder(openAiResponsesChatModel);
     var evaluator = FactCheckingEvaluator.builder(chatClientBuilder).build();
 
     assertThat(evaluate(

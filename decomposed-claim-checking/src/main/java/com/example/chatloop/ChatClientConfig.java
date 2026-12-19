@@ -10,7 +10,7 @@ import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.evaluation.EvaluationRequest;
 import org.springframework.ai.ollama.OllamaChatModel;
-import org.springframework.ai.openai.OpenAiChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.ApplicationRunner;
@@ -26,7 +26,7 @@ public class ChatClientConfig {
   @Bean
   @Primary
   ChatClient.Builder openAiChatClientBuilder(
-      OpenAiChatModel openAiChatModel,
+      OpenAiResponsesChatModel openAiChatModel,
       ObjectProvider<ChatClientBuilderCustomizer> customizers) {
     return applyCustomizers(
         ChatClient.builder(openAiChatModel),

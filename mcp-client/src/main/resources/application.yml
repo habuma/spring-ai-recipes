@@ -6,6 +6,10 @@ spring:
   ai:
     openai:
       api-key: ${OPENAI_API_KEY}
+      chat:
+        api: responses
+      responses:
+        model: gpt-6.1-terra
     mcp:
       client:
 #        stdio:

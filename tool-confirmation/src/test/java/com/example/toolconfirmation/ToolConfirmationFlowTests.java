@@ -7,8 +7,8 @@ import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.model.Generation;
 import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.openai.OpenAiChatModel;
-import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatModel;
+import org.springframework.ai.openai.responses.OpenAiResponsesChatOptions;
 import org.springframework.ai.session.advisor.SessionAdvisors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -36,15 +36,15 @@ class ToolConfirmationFlowTests {
   static class StubModel {
     @Bean
     @Primary
-    OpenAiChatModel stubChatModel() {
-      var model = Mockito.mock(OpenAiChatModel.class);
-      when(model.getOptions()).thenReturn(OpenAiChatOptions.builder().build());
+    OpenAiResponsesChatModel stubChatModel() {
+      var model = Mockito.mock(OpenAiResponsesChatModel.class);
+      when(model.getOptions()).thenReturn(OpenAiResponsesChatOptions.builder().build());
       return model;
     }
   }
 
   @Autowired
-  OpenAiChatModel chatModel;
+  OpenAiResponsesChatModel chatModel;
 
   @Autowired
   ChatClient chatClient;
